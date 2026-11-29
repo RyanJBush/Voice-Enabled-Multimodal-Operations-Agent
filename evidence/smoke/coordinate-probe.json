@@ -1,0 +1,20 @@
+{
+  "question": "For the error rate panel and the latency panel, return their bounding boxes as JSON pixel coordinates [x_min,y_min,x_max,y_max] in the original 1000 by 600 image. If you cannot locate a panel, return null.",
+  "response": "{\n  \"error_rate\": 4.8,\n  \"latency\": 720,\n  \"error_rate_percentage\": 4.8,\n  \"latency_percentage\": 720,\n  \"error_rate_percentage_text\": \"4.8%\",\n  \"latency_percentage_text\": \"720 ms\",\n  \"error_rate_percentage_text_color\": \"red\",\n  \"latency_percentage_text_color\": \"white\",\n  \"error_rate_percentage_text_color_text\": \"red\",\n  \"latency_percentage_text_color_text_color\": \"white\",\n  \"error_rate_percentage_text_color_text_color_text\": \"red\",\n  \"error_rate_percentage_text_color_text_color_text_color\": \"white\",\n  \"error_rate_percentage_text_color_text_color_text_color_text\": \"red\",\n  \"error_rate_percentage_text_color_text_color_text_color_text_color\": \"white\",\n  \"error_rate_percentage_text_color_text_color_text_color_text_color_text\": \"red\",\n  \"error_rate_percentage_text_color_text_color_text_color_text_color_text_color\": \"white\",\n  \"error_rate",
+  "seconds": 5.015,
+  "known_boxes": {
+    "error_rate_panel": [
+      45,
+      125,
+      465,
+      255
+    ],
+    "latency_panel": [
+      520,
+      310,
+      955,
+      455
+    ]
+  },
+  "note": "Known boxes were not sent to model."
+}

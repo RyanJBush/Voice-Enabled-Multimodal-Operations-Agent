@@ -1,0 +1,14 @@
+{
+  "reference_answer": "The dashboard says 2.4%; the log says 8.4%, with time relationship unknown.",
+  "values": [
+    [
+      "Error rate",
+      "2.4%"
+    ],
+    [
+      "Status",
+      "Warning"
+    ]
+  ],
+  "has_log": true
+}

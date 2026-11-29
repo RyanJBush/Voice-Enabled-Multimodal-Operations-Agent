@@ -1,0 +1,7 @@
+{
+  "exit_code": 1,
+  "stdout": "{\"schema_version\": \"1.5\", \"request_id\": \"dev-01-spoken\", \"status\": \"error\", \"error\": {\"code\": \"adapter_initialization_failed\"}}\n",
+  "stderr": "",
+  "wer": null,
+  "process_seconds": 1.486360700102523
+}

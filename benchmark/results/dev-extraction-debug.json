@@ -1,0 +1,36 @@
+[
+  {
+    "model": "granite3.2-vision:2b",
+    "created_at": "2026-11-16T04:06:27.0948312Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\"metrics\": [{\"label\": \"Error rate\", \"unit\": \"%\", \"value\": \"4.8%\"}, {\"label\": \"Requests\", \"unit\": \"/min\", \"value\": \"1200\"}]}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 2003251800,
+    "load_duration": 9782700,
+    "prompt_eval_count": 5252,
+    "prompt_eval_cached_count": 5251,
+    "prompt_eval_duration": 25609000,
+    "eval_count": 46,
+    "eval_duration": 675437000
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "created_at": "2026-11-16T04:06:28.8122792Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\"metrics\": [{\"label\": \"Error rate\", \"unit\": \"%\", \"value\": \"2.4%\"}, {\"label\": \"Status\", \"unit\": \"Warning\", \"value\": \"Warning\"}]}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 1377382300,
+    "load_duration": 25248900,
+    "prompt_eval_count": 5252,
+    "prompt_eval_cached_count": 5251,
+    "prompt_eval_duration": 15301000,
+    "eval_count": 44,
+    "eval_duration": 704896000
+  }
+]

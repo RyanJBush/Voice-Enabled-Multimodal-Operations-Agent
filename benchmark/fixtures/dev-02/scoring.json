@@ -1,0 +1,14 @@
+{
+  "reference_answer": "720 ms",
+  "values": [
+    [
+      "Latency p95",
+      "720 ms"
+    ],
+    [
+      "CPU",
+      "36%"
+    ]
+  ],
+  "has_log": false
+}

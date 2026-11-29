@@ -1,0 +1,14 @@
+{
+  "reference_answer": "4.8%",
+  "values": [
+    [
+      "Error rate",
+      "4.8%"
+    ],
+    [
+      "Requests",
+      "1200 / min"
+    ]
+  ],
+  "has_log": false
+}

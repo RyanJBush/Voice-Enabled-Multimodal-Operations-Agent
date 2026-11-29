@@ -1,0 +1,15 @@
+{
+  "started_utc": "2026-11-16T04:06:46.442773+00:00",
+  "code_sha256": {
+    "triage.py": "f37fb5325417d22101489a3c5a68b9de5fee584fb4f310d7cbfa1c7d09d49708",
+    "real_adapters.py": "9cc1db85a94562b3cc0d584ed5feb7f1c789cc9f58c2d1243786848977b441a6",
+    "speech_adapter.py": "9c8b2c6a762341b1c006511baa47bc2d40567ea1f24cbaa7965259eb1c29838d",
+    "benchmark/run.py": "5cbd60d120977cde376f3003b5edc8aff23c57ccf46a3e4eb2c65659a54c45e8"
+  },
+  "fixture_manifest_sha256": "3fbdce5e1f2ef8951b6a7cb4ef7b941b8c80235371dc9d815d0c54cbbc3f6689",
+  "split": "dev",
+  "modes": "typed",
+  "python": "3.12.5 (tags/v3.12.5:ff3bc82, Aug  6 2024, 20:45:27) [MSC v.1940 64 bit (AMD64)]",
+  "order": "typed then spoken; no warm-up; cache effects possible",
+  "schema_sha256": "6e77192b18283b9e26f2fdaeaff6e9665e1793613644aee4adc86d6825c03706"
+}

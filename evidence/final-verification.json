@@ -1,0 +1,16 @@
+{
+  "preflight": {
+    "archive_integrity": "passed",
+    "files": 180,
+    "bytes": 1097490,
+    "isolated_pytest": {
+      "passed": 63,
+      "seconds": 4.38,
+      "exit_code": 0
+    },
+    "stored_evidence_verifier_exit_code": 0
+  },
+  "human_scoring": "not_performed",
+  "independent_final_review": "not_performed",
+  "physical_network_restored": true
+}

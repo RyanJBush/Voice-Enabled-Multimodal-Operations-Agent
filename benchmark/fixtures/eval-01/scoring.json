@@ -1,0 +1,14 @@
+{
+  "reference_answer": "650 / min",
+  "values": [
+    [
+      "Requests",
+      "650 / min"
+    ],
+    [
+      "CPU",
+      "28%"
+    ]
+  ],
+  "has_log": false
+}

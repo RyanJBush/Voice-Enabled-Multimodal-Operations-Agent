@@ -1,0 +1,12 @@
+{
+  "model": "Systran/faster-whisper-small",
+  "revision": "536b0662742c02347bc0e980a01041f333bce120",
+  "digest": "sha256:1066d1affff5cfb42c5cf85581181f8aa2cbf348fc253ad03dc8a67f40bed145",
+  "mode": "cpu-int8",
+  "language": "en",
+  "audio": "Windows synthetic text-to-speech",
+  "reference": "What is the error rate on the dashboard?",
+  "transcript": "What is the error rate on the dashboard?",
+  "load_seconds": 6.012,
+  "transcription_seconds": 3.454
+}

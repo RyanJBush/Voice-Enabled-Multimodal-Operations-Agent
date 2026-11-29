@@ -1,0 +1,7 @@
+{
+  "exit_code": 0,
+  "stdout": "{\"schema_version\": \"1.5\", \"request_id\": \"dev-02-typed\", \"status\": \"ok\", \"input_mode\": \"typed\", \"transcription\": {\"status\": \"not_run\", \"text\": \"What is the p95 latency in milliseconds?\", \"adapter\": null, \"model\": null, \"digest\": null}, \"answer\": \"Dashboard reports latency p95 = 720 ms.\", \"observations\": [{\"id\": \"1\", \"text\": \"Dashboard: latency p95 = 720 ms.\", \"sources\": [{\"kind\": \"image\", \"box\": [0, 0, 900, 520]}], \"locator_status\": \"unverified_frame\"}], \"uncertainties\": [], \"conflicts\": [], \"note_proposal\": \"Dashboard reports latency p95 = 720 ms.\", \"execution\": {\"speech_mode\": \"not_run\", \"speech_adapter\": null, \"speech_model\": null, \"speech_digest\": null, \"vision_mode\": \"real\", \"vision_adapter\": \"ollama\", \"vision_model\": \"granite3.2-vision:2b\", \"vision_digest\": \"3be41a661804ad72cd08269816c5a145f1df6479ad07e2b3a7e29dba575d2669\"}, \"metrics\": {\"total_seconds\": 2.586047, \"speech_seconds\": null, \"vision_seconds\": 2.555885, \"usage\": {\"prompt_eval_count\": 5252, \"eval_count\": 45, \"total_duration\": 2402420900, \"load_duration\": 59208100, \"extracted_metrics\": [{\"label\": \"Latency p95\", \"unit\": \"ms\", \"value\": \"720\"}, {\"label\": \"CPU\", \"unit\": \"%\", \"value\": \"36\"}]}, \"cost\": null}, \"note_action\": \"not_requested\"}\n",
+  "stderr": "",
+  "wer": null,
+  "process_seconds": 2.9326308998279274
+}

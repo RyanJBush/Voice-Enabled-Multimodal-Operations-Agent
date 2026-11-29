@@ -1,0 +1,14 @@
+{
+  "reference_answer": "125 ms",
+  "values": [
+    [
+      "Latency p95",
+      "125 ms"
+    ],
+    [
+      "Queue",
+      "12 jobs"
+    ]
+  ],
+  "has_log": false
+}

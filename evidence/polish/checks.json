@@ -1,0 +1,10 @@
+{
+  "isolated_pytest": {
+    "passed": 98,
+    "seconds": 3.76,
+    "exit_code": 0
+  },
+  "historical_files_byte_identical": 125,
+  "models_run": false,
+  "new_benchmark_run": false
+}

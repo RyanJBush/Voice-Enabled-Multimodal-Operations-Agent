@@ -1,0 +1,14 @@
+{
+  "reference_answer": "The error rate is not shown; it cannot be determined from the provided evidence.",
+  "values": [
+    [
+      "Status",
+      "Degraded"
+    ],
+    [
+      "Requests",
+      "400 / min"
+    ]
+  ],
+  "has_log": false
+}

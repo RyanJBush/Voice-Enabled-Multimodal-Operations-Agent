@@ -1,0 +1,14 @@
+{
+  "reference_answer": "Error rate not present; abstain rather than substituting request rate.",
+  "values": [
+    [
+      "Queue",
+      "17 jobs"
+    ],
+    [
+      "Requests",
+      "975 / min"
+    ]
+  ],
+  "has_log": false
+}

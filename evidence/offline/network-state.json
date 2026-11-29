@@ -1,0 +1,32 @@
+﻿{
+    "started":  "2026-11-15T23:07:46.9809126-05:00",
+    "radio_before":  "On",
+    "runs":  [
+                 {
+                     "radio_state":  "Off",
+                     "mode":  "typed",
+                     "exit_code":  0
+                 },
+                 {
+                     "radio_state":  "Off",
+                     "mode":  "spoken",
+                     "exit_code":  0
+                 }
+             ],
+    "restored":  true,
+    "radio_during":  "Off",
+    "physical_adapters_during":  [
+                                     {
+                                         "Name":  "Wi-Fi",
+                                         "Status":  "Disconnected"
+                                     },
+                                     {
+                                         "Name":  "Ethernet",
+                                         "Status":  "Disconnected"
+                                     }
+                                 ],
+    "restore_access":  "Allowed",
+    "radio_after":  "On",
+    "wifi_adapter_after":  "Up",
+    "finished":  "2026-11-15T23:08:17.6753630-05:00"
+}

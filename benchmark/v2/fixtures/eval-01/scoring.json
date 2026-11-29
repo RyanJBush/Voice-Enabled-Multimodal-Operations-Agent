@@ -1,0 +1,14 @@
+{
+  "reference_answer": "Dashboard p95 latency is 83.5 ms; unrelated CPU is not a conflict.",
+  "values": [
+    [
+      "CPU",
+      "41%"
+    ],
+    [
+      "Latency p95",
+      "83.5 ms"
+    ]
+  ],
+  "has_log": false
+}

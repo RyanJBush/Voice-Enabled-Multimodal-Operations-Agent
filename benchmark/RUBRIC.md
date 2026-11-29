@@ -1,0 +1,7 @@
+# Benchmark v1 (frozen before scoring)
+
+Three development cases and three evaluation cases are a small demonstration, not an estimate of real-world performance. Evaluate typed and TTS-audio modes against the same screenshot and optional log. Audio is synthetic Windows text-to-speech, not human recorded speech; disclose that limitation. No reference answers, scoring sheets or case IDs are passed to the model as facts. Request IDs identify runs only.
+
+For each output, score by human inspection: (1) answer correct, partial, incorrect, or abstained; (2) each factual claim as supported, unsupported or ambiguous, with supported/assessed counts; (3) observed visual values and units correct or incorrect; (4) missing/conflicting information acknowledged, missed or not applicable; (5) task success yes/no. A correctly bounded citation does not establish semantic support. Log lines and screenshot are inspected by the scorer. The fixture creator and scorer are not blinded.
+
+Compute WER after lowercasing and removing punctuation, as `(S+D+I)/reference word count` using minimum edit distance. Record critical number and intent transcription errors separately by manual review. Preserve each transcript, result, stage timings, available usage and actual adapter/model digest. Costs for local calls are unmetered; do not fabricate them. Mark each criterion not assessed if no human review was performed. Freeze `MANIFEST.sha256` and this rubric before evaluation. If evaluation results cause changes, disclose those changes and stop calling the evaluation cases untouched.

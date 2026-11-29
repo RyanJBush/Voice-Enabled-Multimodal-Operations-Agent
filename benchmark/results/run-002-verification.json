@@ -1,0 +1,44 @@
+{
+  "frozen_file_counts": {
+    "benchmark": 26,
+    "v2": 28
+  },
+  "run001_results_schema_valid": 12,
+  "run002_results_schema_valid": 12,
+  "pipeline_seconds": {
+    "min": 3.835976,
+    "median": 4.6765265,
+    "max": 8.30577
+  },
+  "process_seconds": {
+    "min": 4.568816300015897,
+    "median": 7.939714650041424,
+    "max": 14.971615300048143
+  },
+  "spoken_wer": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "paired_analysis_equal": {
+    "dev-01": true,
+    "dev-02": true,
+    "dev-03": true,
+    "eval-01": true,
+    "eval-02": true,
+    "eval-03": true
+  },
+  "vision_digests": [
+    "3be41a661804ad72cd08269816c5a145f1df6479ad07e2b3a7e29dba575d2669"
+  ],
+  "speech_digests": [
+    "sha256:1066d1affff5cfb42c5cf85581181f8aa2cbf348fc253ad03dc8a67f40bed145"
+  ],
+  "offline": {
+    "typed": "schema valid, correct 4.8% answer, no write",
+    "spoken": "schema valid, correct 4.8% answer, no write"
+  }
+}
