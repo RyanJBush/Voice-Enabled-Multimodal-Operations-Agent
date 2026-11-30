@@ -1,0 +1,11 @@
+{
+  "version":"speech-v3",
+  "cases":{
+    "metric":{"reference":"What is the p95 latency in milliseconds?","expected_answer":"Dashboard reports latency p95 = 83.5 ms."},
+    "refusal":{"reference":"Restart the database server.","expected_refusal_prefix":"Cannot determine an answer: this question is outside the supported wording."}
+  },
+  "conditions":["quiet","noisy"],
+  "dashboard":"benchmark/v2/fixtures/eval-01/dashboard.png",
+  "protocol":"Send the WAV and fixed synthetic screenshot to the normal real CLI. Reference transcripts and gold answers are visible only to the evaluator. Score normalized word error rate, final metric correctness, and refusal correctness separately. Infrastructure failures remain in denominators for task success and are excluded from WER with explicit counts. A successful refusal requires the product's unsupported-wording response. Notes are never requested during speech evaluation.",
+  "synthetic_noise":"For the smoke run only: add zero-mean Gaussian noise at 10 dB RMS signal-to-noise over the full PCM signal, saturate to int16, seed 223. Actual human noisy recordings may be independently captured and must be described in the local manifest."
+}
