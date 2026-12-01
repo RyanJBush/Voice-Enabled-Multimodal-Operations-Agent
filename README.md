@@ -1,5 +1,19 @@
 # Project 15 — Voice-Enabled Multimodal Operations Agent
 
+## Paired quiet and noisy speech
+
+On the current CLI, four synthetic WAVs ran through local Whisper and Granite Vision. Both quiet and noisy metric requests returned the expected 83.5 ms. Both unsupported requests received the appropriate refusal. All four transcriptions had zero word errors. These were two synthesized utterances, each replayed clean and with seeded 10 dB noise. **Consented human speech remains unverified.** The [frozen protocol](benchmark/speech-v3/protocol.json) and [synthetic results](benchmark/speech-v3/synthetic-results.json) separate transcription, final metric and refusal outcomes.
+
+From the repo root on Windows, generate fresh smoke inputs and evaluate them with the existing model environment:
+
+```powershell
+powershell.exe -File benchmark/speech-v3/prepare_synthetic.ps1 -Out ../synthetic-wavs
+python -m benchmark.speech_conditions ../synthetic-wavs/manifest.json --speech-model-dir PATH_TO_LOCAL_WHISPER
+python -m pytest tests/test_triage.py -k "piped_approval_refused or note_requires_approval"
+```
+
+For a human run, keep the four approved WAVs and their local manifest outside the repository. Use the two reference utterances from the protocol in each condition, and the same mono 16-bit 16 kHz PCM WAV format as the existing CLI. Set `speech_source` to `human`, `consent_local_evaluation` to `true` only with the speaker's permission, and describe the noise in `noise_description`. Each entry in `recordings` specifies `task` (metric or refusal), `condition` (quiet or noisy), `wav` (local path) and `sha256` (file hash). Replace the manifest path in the command above. The evaluator checks all four assignments and returns per-condition outcomes. The note approval tests exercise rejection of redirected input and prevention of overwrite.
+
 **Speech-wording polish:** plain questions may include leading "um"/"uh", trailing "please", and curly apostrophes. Conditions and appended instructions remain blocked. Text-level tests pass; human-speech recognition remains untested.
 
 **F1 revision:** accepts only plain "what is / what's the [current] <metric>" questions, optionally with supported unit wording. Conditions, thresholds, time references and extra metrics are refused. Historical run002 evaluated the previous code; this revision has deterministic tests only (86 passed in each of three runs). See `evidence/f1` and `VERIFICATION.md`.

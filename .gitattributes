@@ -1,0 +1,6 @@
+# Preserve canonical bytes verified by the historical SHA-256 manifests.
+benchmark/** -text
+schema/*.json -text
+triage.py -text
+speech_adapter.py -text
+real_adapters.py -text
