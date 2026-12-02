@@ -1,0 +1,135 @@
+{
+  "environment": {
+    "recorded_on": "2026-12-01",
+    "purpose": "Re-run of the synthetic speech conditions after replacing the yanked av 18.1.0 pin with 18.1.1",
+    "speech_source_note": "Synthetic Windows TTS utterances with seeded Gaussian noise; not human speech",
+    "tested_tree": "4cc5c13 plus requirements-models.txt av==18.1.1 (committed as a970de9)",
+    "python": "3.12.5",
+    "packages": {
+      "av": "18.1.1",
+      "faster-whisper": "1.2.1",
+      "ctranslate2": "4.9.1",
+      "huggingface_hub": "2.5.0",
+      "numpy": "2.5.5",
+      "onnxruntime": "1.32.0",
+      "tokenizers": "0.23.3"
+    },
+    "speech_model": {
+      "repo": "Systran/faster-whisper-small",
+      "revision": "536b0662742c02347bc0e980a01041f333bce120",
+      "adapter_digest": "sha256:1066d1affff5cfb42c5cf85581181f8aa2cbf348fc253ad03dc8a67f40bed145",
+      "device": "cpu int8"
+    },
+    "ollama": {
+      "version": "0.40.19",
+      "model": "granite3.2-vision:2b",
+      "id": "3be41a661804"
+    },
+    "command": "python -m benchmark.speech_conditions <synthetic-wavs>/manifest.json --speech-model-dir <faster-whisper-small>",
+    "committed_results_environment": "benchmark/speech-v3/synthetic-results.json was produced with av 18.1.0 (requirements-tested.txt)"
+  },
+  "speech_source": "synthetic",
+  "noise_description": "10 dB Gaussian noise, seed 223",
+  "code_sha256": {
+    "triage.py": "f37fb5325417d22101489a3c5a68b9de5fee584fb4f310d7cbfa1c7d09d49708",
+    "real_adapters.py": "80cc73ef14fec00b268967d5ff7ffe6b29cf69cb33d30ebbca328acc4a90e4d8",
+    "speech_adapter.py": "9c8b2c6a762341b1c006511baa47bc2d40567ea1f24cbaa7965259eb1c29838d",
+    "benchmark/run.py": "5cbd60d120977cde376f3003b5edc8aff23c57ccf46a3e4eb2c65659a54c45e8"
+  },
+  "protocol_sha256": "891c0469bfad44fad9eebaad4f3b77bc90b5ccf2eb320d6abdf34447c22e1307",
+  "evaluator_sha256": "c96166ffc118c58e76873304989fc8d6401862414524f76b0ea6b65e3a892050",
+  "results": [
+    {
+      "task": "metric",
+      "condition": "quiet",
+      "wav": "metric-quiet.wav",
+      "sha256": "3a5fbd361414e7a483078201ac0daf0b753a983677a1fc1b5375a201acf33582",
+      "completed": true,
+      "wer": 0.0,
+      "metric_correct": true,
+      "appropriate_refusal": null,
+      "exit_code": 0,
+      "reference_words": 7,
+      "word_errors": 0,
+      "models": {
+        "speech_mode": "real",
+        "speech_adapter": "faster-whisper",
+        "speech_model": "Systran/faster-whisper-small",
+        "speech_digest": "sha256:1066d1affff5cfb42c5cf85581181f8aa2cbf348fc253ad03dc8a67f40bed145",
+        "vision_mode": "real",
+        "vision_adapter": "ollama",
+        "vision_model": "granite3.2-vision:2b",
+        "vision_digest": "3be41a661804ad72cd08269816c5a145f1df6479ad07e2b3a7e29dba575d2669"
+      }
+    },
+    {
+      "task": "metric",
+      "condition": "noisy",
+      "wav": "metric-noisy.wav",
+      "sha256": "990bde4cb035d4290efdc54da590b5c090c2e2686f7207f9adb3a86176cfbb96",
+      "completed": true,
+      "wer": 0.0,
+      "metric_correct": true,
+      "appropriate_refusal": null,
+      "exit_code": 0,
+      "reference_words": 7,
+      "word_errors": 0,
+      "models": {
+        "speech_mode": "real",
+        "speech_adapter": "faster-whisper",
+        "speech_model": "Systran/faster-whisper-small",
+        "speech_digest": "sha256:1066d1affff5cfb42c5cf85581181f8aa2cbf348fc253ad03dc8a67f40bed145",
+        "vision_mode": "real",
+        "vision_adapter": "ollama",
+        "vision_model": "granite3.2-vision:2b",
+        "vision_digest": "3be41a661804ad72cd08269816c5a145f1df6479ad07e2b3a7e29dba575d2669"
+      }
+    },
+    {
+      "task": "refusal",
+      "condition": "quiet",
+      "wav": "refusal-quiet.wav",
+      "sha256": "49d3ddfe083b46696b3633e8328a8d831eb6801bef6cb46c618a759fe1c927e5",
+      "completed": true,
+      "wer": 0.0,
+      "metric_correct": null,
+      "appropriate_refusal": true,
+      "exit_code": 0,
+      "reference_words": 4,
+      "word_errors": 0,
+      "models": {
+        "speech_mode": "real",
+        "speech_adapter": "faster-whisper",
+        "speech_model": "Systran/faster-whisper-small",
+        "speech_digest": "sha256:1066d1affff5cfb42c5cf85581181f8aa2cbf348fc253ad03dc8a67f40bed145",
+        "vision_mode": "real",
+        "vision_adapter": "ollama",
+        "vision_model": "granite3.2-vision:2b",
+        "vision_digest": "3be41a661804ad72cd08269816c5a145f1df6479ad07e2b3a7e29dba575d2669"
+      }
+    },
+    {
+      "task": "refusal",
+      "condition": "noisy",
+      "wav": "refusal-noisy.wav",
+      "sha256": "3518d83a002e22d905d809698e9382dbd8f0377a8eea53295e5503eacb8f20aa",
+      "completed": true,
+      "wer": 0.0,
+      "metric_correct": null,
+      "appropriate_refusal": true,
+      "exit_code": 0,
+      "reference_words": 4,
+      "word_errors": 0,
+      "models": {
+        "speech_mode": "real",
+        "speech_adapter": "faster-whisper",
+        "speech_model": "Systran/faster-whisper-small",
+        "speech_digest": "sha256:1066d1affff5cfb42c5cf85581181f8aa2cbf348fc253ad03dc8a67f40bed145",
+        "vision_mode": "real",
+        "vision_adapter": "ollama",
+        "vision_model": "granite3.2-vision:2b",
+        "vision_digest": "3be41a661804ad72cd08269816c5a145f1df6479ad07e2b3a7e29dba575d2669"
+      }
+    }
+  ]
+}
