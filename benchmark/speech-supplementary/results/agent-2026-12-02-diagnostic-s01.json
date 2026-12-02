@@ -1,0 +1,26 @@
+{
+  "analysis": "DIAGNOSTIC re-run (not part of the scored subset; the two timeouts stay counted as failures)",
+  "why": "Speaker 1 was the first clip of the run, started right after the 240-clip ASR run ended. Both of its triage.py calls ended in TimeoutExpired (300 s limit). By WAV write times the two calls spanned 12:17:16-12:41:05 local time, while each of the 18 later calls took about 5-20 s.",
+  "method": "Same triage.py --real command, same WAV bytes (hashes match the scored runs), same dashboard, run once each after the scored run with the model already loaded.",
+  "runs": [
+    {
+      "condition": "as_recorded",
+      "sha256": "96b317ba4600214e90a6e149d42479980ca4f1b7e739666c2213e5a83bcc148e",
+      "status": "ok",
+      "note_action": "not_requested",
+      "transcript": "Convert 587 yards to millimeters.",
+      "answer": "Cannot determine an answer: this question is outside the supported wording. Use a plain question such as \"What is the error rate?\" about error rate, p95 latency, request rate, CPU, or queue depth. Counts, comparisons, time conditions and multiple metrics are not supported.",
+      "wall_seconds": 4
+    },
+    {
+      "condition": "added_gaussian_10db",
+      "sha256": "0673ad09a6bd40cae6b25cbf58b5f0daec44105904cb21ea552fdb324cd8af34",
+      "status": "ok",
+      "note_action": "not_requested",
+      "transcript": "Convert 587 yards to millimeters.",
+      "answer": "Cannot determine an answer: this question is outside the supported wording. Use a plain question such as \"What is the error rate?\" about error rate, p95 latency, request rate, CPU, or queue depth. Counts, comparisons, time conditions and multiple metrics are not supported.",
+      "wall_seconds": 4
+    }
+  ],
+  "interpretation": "Both completed in about 4 s with the correct unsupported-wording refusal, consistent with a cold-start or model-load stall rather than a clip-specific failure. Not proven: the original stall was not instrumented."
+}
