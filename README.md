@@ -2,7 +2,7 @@
 
 ## Paired quiet and noisy speech
 
-On the current CLI, four synthetic WAVs ran through local Whisper and Granite Vision. Both quiet and noisy metric requests returned the expected 83.5 ms. Both unsupported requests received the appropriate refusal. All four transcriptions had zero word errors. These were two synthesized utterances, each replayed clean and with seeded 10 dB noise. **Consented human speech remains unverified.** The [frozen protocol](benchmark/speech-v3/protocol.json) and [synthetic results](benchmark/speech-v3/synthetic-results.json) separate transcription, final metric and refusal outcomes.
+On the current CLI, four synthetic WAVs ran through local Whisper and Granite Vision. Both quiet and noisy metric requests returned the expected 83.5 ms. Both unsupported requests received the appropriate refusal. All four transcriptions had zero word errors. These were two synthesized utterances, each replayed clean and with seeded 10 dB noise. The clean metric WAV is not new: it is the run002 evaluation fixture `benchmark/v2/fixtures/eval-01/question.wav`, reused unchanged. The new inputs are the refusal utterance and the two noisy variants. Their SHA-256 hashes, recomputed by rerunning the preparation script, are in [synthetic-inputs.json](benchmark/speech-v3/synthetic-inputs.json). **Consented human speech remains unverified.** The [frozen protocol](benchmark/speech-v3/protocol.json) and [synthetic results](benchmark/speech-v3/synthetic-results.json) separate transcription, final metric and refusal outcomes.
 
 From the repo root on Windows, generate fresh smoke inputs and evaluate them with the existing model environment:
 
