@@ -1,0 +1,12 @@
+{
+  "note": "Input WAV hashes for the four rows in synthetic-results.json. synthetic-results.json was produced before the evaluator recorded input hashes and was not regenerated, because that needs local Whisper and Granite Vision. These hashes come from rerunning prepare_synthetic.ps1 (Windows System.Speech, voice 'Microsoft David Desktop', en-US, Windows 10.0.26100) twice into new folders; both manifests were byte-identical, and an independent verifier reported the same four hash prefixes. They are not hashes captured during the original model run, and TTS output can differ with another Windows voice or build. metric-quiet.wav is a copy of the run002 fixture benchmark/v2/fixtures/eval-01/question.wav. The evaluator_sha256 in synthetic-results.json (5fe2303c...) is speech_conditions.py at commit 78ec9f0, before it began writing wav and sha256 into each result row.",
+  "command": "powershell.exe -File benchmark/speech-v3/prepare_synthetic.ps1 -Out <new folder>",
+  "speech_source": "synthetic",
+  "noise_description": "10 dB Gaussian noise, seed 223",
+  "recordings": [
+    {"task": "metric", "condition": "quiet", "wav": "metric-quiet.wav", "sha256": "3a5fbd361414e7a483078201ac0daf0b753a983677a1fc1b5375a201acf33582", "source": "copy of benchmark/v2/fixtures/eval-01/question.wav"},
+    {"task": "metric", "condition": "noisy", "wav": "metric-noisy.wav", "sha256": "990bde4cb035d4290efdc54da590b5c090c2e2686f7207f9adb3a86176cfbb96", "source": "add_noise.py on metric-quiet.wav"},
+    {"task": "refusal", "condition": "quiet", "wav": "refusal-quiet.wav", "sha256": "49d3ddfe083b46696b3633e8328a8d831eb6801bef6cb46c618a759fe1c927e5", "source": "Windows System.Speech TTS of the protocol refusal reference"},
+    {"task": "refusal", "condition": "noisy", "wav": "refusal-noisy.wav", "sha256": "3518d83a002e22d905d809698e9382dbd8f0377a8eea53295e5503eacb8f20aa", "source": "add_noise.py on refusal-quiet.wav"}
+  ]
+}
