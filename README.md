@@ -40,7 +40,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python -I -m pytest -q tests
 ```
 
-`requirements-tested.txt` records all versions from the executed environment; it is a version inventory, not a wheel/hash lock or proof of a fresh-machine installation. The current suite has 101 tests. `av==18.1.1` is pinned. 19.0.2 failed the earlier speech smoke test. 18.1.0, which produced the recorded results, was later yanked on PyPI for memory corruption when decoding custom channel layouts. On 2026-12-01, 18.1.1 reproduced the four synthetic speech rows (0 word errors, correct metric, appropriate refusals, quiet and 10 dB noise). These rows are synthetic TTS, not human speech. `requirements-tested.txt` still lists the 18.1.0 environment that produced the committed results. The 18.1.1 rerun, with its package versions and model digests, is in `benchmark/speech-v3/rerun-2026-12-01-av18.1.1.json`.
+`requirements-tested.txt` records all versions from the executed environment; it is a version inventory, not a wheel/hash lock or proof of a fresh-machine installation. The current suite has 114 tests. `av==18.1.1` is pinned. 19.0.2 failed the earlier speech smoke test. 18.1.0, which produced the recorded results, was later yanked on PyPI for memory corruption when decoding custom channel layouts. On 2026-12-01, 18.1.1 reproduced the four synthetic speech rows (0 word errors, correct metric, appropriate refusals, quiet and 10 dB noise). These rows are synthetic TTS, not human speech. `requirements-tested.txt` still lists the 18.1.0 environment that produced the committed results. The 18.1.1 rerun, with its package versions and model digests, is in `benchmark/speech-v3/rerun-2026-12-01-av18.1.1.json`.
 
 Install/start Ollama and obtain the weights once while online:
 
