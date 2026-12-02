@@ -1,3 +1,12 @@
+# Version inventory of the environment that produced the committed results.
+# It is history, not the current pin set: see requirements.txt and requirements-models.txt.
+# 2026-12-02 note: requirements.txt now pins Pillow==13.0.0 (was 11.3.0) because
+# pip-audit 2.10.1 reported 76 advisories in Pillow 11.3.0, all fixed by 13.0.0.
+# The pillow==11.3.0 line below is left unchanged because 11.3.0 generated the frozen PNGs.
+# Under 13.0.0, `python -m pytest -q tests` (101 passed) and `python benchmark/verify_run002.py`
+# (output identical to 11.3.0) were rerun. No model or benchmark was rerun.
+# Regenerating the fixture PNGs with 13.0.0 gives identical decoded pixels but different PNG bytes,
+# so their SHA-256 manifests only reproduce under 11.3.0. Do not regenerate the frozen fixtures.
 anyio==4.16.0
 attrs==26.1.0
 av==18.1.0
@@ -32,3 +41,7 @@ tokenizers==0.23.3
 tqdm==4.70.1
 truststore==0.10.5
 typing_extensions==4.16.0
+# 2026-12-02 note: requirements-dev.txt now pins pytest==9.0.3 (was 8.4.1) for PYSEC-2026-1845
+# (CVE-2025-71176, GHSA-6w46-j5rx-g56g: UNIX /tmp/pytest-of-{user} handling; fixed in 9.0.3).
+# The pytest==8.4.1 line above is the environment that produced the recorded results and is left unchanged.
+# pytest is a test-only dependency; no model or benchmark was rerun for this change.
