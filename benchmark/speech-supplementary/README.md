@@ -8,13 +8,13 @@ Nothing here writes a speech-v3 manifest or sets `consent_local_evaluation`. The
 
 ### Transcription: 240 clips, 10 speakers, 1,529 reference words
 
-| Condition | Strict WER (project `wer()`, raw text) | Normalised WER (pre-registered rules) | Utterances with 0 errors (normalised) |
+| Condition | Strict WER (project `wer()`, raw text) | Normalised WER (rules fixed before scoring) | Utterances with 0 errors (normalised) |
 |---|---|---|---|
 | As recorded (real) | **15.8%** (241/1,529) | **7.4%** (141/1,899) | 159/240 |
 | + Gaussian noise 10 dB (**artificial**) | **28.4%** (434/1,529) | **18.0%** (342/1,899) | 116/240 |
-| Dataset authors' own ASR, as recorded (reference point) | n/a | 17.8% (337/1,899) | 122/240 |
+| Dataset authors' own ASR, as recorded (reference point) | n/a | 17.7% (337/1,899) | 122/240 |
 
-- **Strict WER is mostly formatting.** References write "7PM"; Whisper writes "7 p.m.". The pre-registered normaliser maps digits to words, "what's" to "what is", and a.m./p.m. to am/pm. It also drops "and", which counts number words in the reference: 1,899 instead of 1,529.
+- **Strict WER is mostly formatting.** References write "7PM"; Whisper writes "7 p.m.". The normaliser, written into the harness before the run (the author's record; not independently timestamped), maps digits to words, "what's" to "what is", and a.m./p.m. to am/pm. It also drops "and", which counts number words in the reference: 1,899 instead of 1,529.
 - **Post-hoc sensitivity** (`posthoc_normalisation.py`; added after the results were seen, and it does not replace the figures above): two more rules fix scoring artefacts. Whisper writes clock times as "4.22 p.m.", and references write negative numbers as "-49". With them, WER is 5.3% as recorded and 16.0% with artificial noise. SetAlarm accounts for most of the change (20.9% → 8.4%).
 
 Per speaker, normalised WER (as recorded / + artificial noise; 24 clips each):
@@ -32,7 +32,7 @@ Per speaker, normalised WER (as recorded / + artificial noise; 24 clips each):
 | 2f4450bc | 5.5% | 13.1% |
 | 3119baff | 8.8% | 32.5% |
 
-Per intent, normalised (as recorded / noise): SetAlarm 20.9% / 38.0%, SetTimer 5.2% / 14.8%, SimpleMath 3.6% / 9.1%, UnitConversion 6.5% / 18.6%.
+Per intent, normalised (as recorded / noise): SetAlarm 20.9% / 38.0%, SetTimer 5.1% / 14.8%, SimpleMath 3.6% / 9.1%, UnitConversion 6.5% / 18.6%.
 
 Failure examples, as recorded (reference → Whisper):
 
@@ -78,7 +78,7 @@ Failure examples, as recorded (reference → Whisper):
 
 - **Conditions:** `as_recorded` is the real clip unchanged. `added_gaussian_10db` is **artificial**: zero-mean Gaussian noise at 10 dB RMS SNR, saturated to int16, `random.Random(223)` per clip. That is the speech-v3 `synthetic_noise` recipe, and a test checks the bytes match `speech-v3/add_noise.py`. It is not a real noisy room.
 - **ASR:** `speech_adapter.LocalSpeech`, unchanged: faster-whisper, CPU int8, `language="en"`, `beam_size=5`. The model digest is recorded in the results.
-- **Agent subset (fixed before running):** the first clip by file path of each of the 10 speakers, in both conditions: 20 runs. The rule uses only the CSV, and a test checks it. Every Timers and Such intent (timer, alarm, maths, unit conversion) is outside the supported dashboard wording. So the label for every clip is the product's unsupported-wording refusal, the same prefix speech-v3 uses. Each run is the normal `triage.py --real` with the speech-v3 dashboard fixture and no note request.
+- **Agent subset (rule written into the harness before the run; not independently timestamped):** the first clip by file path of each of the 10 speakers, in both conditions: 20 runs. The rule uses only the CSV, and a test checks it. Every Timers and Such intent (timer, alarm, maths, unit conversion) is outside the supported dashboard wording. So the label for every clip is the product's unsupported-wording refusal, the same prefix speech-v3 uses. Each run is the normal `triage.py --real` with the speech-v3 dashboard fixture and no note request.
 - **Primary metric:** strict WER from `benchmark/run.py` `wer()`. The normalised and post-hoc numbers are secondary.
 
 ## Runtime and model versions
@@ -109,7 +109,7 @@ The committed results are in `results/`:
 - `asr-2026-12-02-posthoc.json`: the post-hoc sensitivity analysis.
 - `agent-2026-12-02.json`: per run, the transcript, answer and refusal label.
 
-They contain transcripts and hashes only, no audio. Their `code_sha256` values identify the pre-port scripts that produced them; see "Reproducibility checks" below.
+`asr-2026-12-02.json`, `asr-2026-12-02-posthoc.json` and `agent-2026-12-02.json` are byte-identical to the raw run outputs. `agent-2026-12-02-diagnostic-s01.json` is a hand-assembled summary of the two raw diagnostic outputs, so it is not byte-identical to either. The files contain transcripts and hashes only, no audio. Their `code_sha256` values identify the pre-port scripts that produced them; see "Reproducibility checks" below.
 
 ## Reproducibility checks (2026-12-02)
 

@@ -1,15 +1,15 @@
 """POST-HOC sensitivity analysis of text normalisation (added after the results were seen).
 
-The pre-registered normaliser in run_asr.py is unchanged and its numbers remain the reported
+The primary normaliser in run_asr.py (written before the run) is unchanged and its numbers remain the reported
 "normalised" figures. Reading the failures showed two scoring artefacts, not recognition errors:
 
-1. Clock times. References write "4:22PM"; Whisper writes "4.22 p.m.". The pre-registered rules
+1. Clock times. References write "4:22PM"; Whisper writes "4.22 p.m.". The primary rules
    read "4.22" as a decimal ("four point two two") and missed "4:22PM" (no word boundary before PM).
 2. Negative numbers. References write "-49"; Whisper writes "negative 49" or "minus 49". The
-   pre-registered rules turn "-" into a space, dropping the sign from the reference.
+   primary rules turn "-" into a space, dropping the sign from the reference.
 
 This script re-scores the stored hypotheses (no ASR re-run) with only those two extra rules,
-using the same wer(). It never replaces the pre-registered results.
+using the same wer(). It never replaces the primary results.
 
     python benchmark/speech-supplementary/posthoc_normalisation.py ASR_RESULTS.json OUT.json
 """

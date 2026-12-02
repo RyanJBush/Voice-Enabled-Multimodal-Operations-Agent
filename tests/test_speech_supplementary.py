@@ -31,11 +31,11 @@ from benchmark.run import wer  # noqa: E402
     ("what is two-thirds of 9", "What is 2/3 of 9?"),
     ("set alarm for 11AM", "Set alarm for 11:00 a.m."),
 ])
-def test_preregistered_normaliser_equates_formatting_only(ref, hyp):
+def test_primary_normaliser_equates_formatting_only(ref, hyp):
     assert run_asr.normalise(ref) == run_asr.normalise(hyp)
 
 
-def test_preregistered_normaliser_keeps_real_differences():
+def test_primary_normaliser_keeps_real_differences():
     assert run_asr.normalise("set a timer for 5 minutes") != run_asr.normalise("set the timer for 5 minutes")
     assert run_asr.normalise("convert 55 quarts") != run_asr.normalise("convert 5 quarts")
 
