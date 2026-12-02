@@ -33,7 +33,8 @@ def evaluate(manifest_path, model_dir):
         cmd = [sys.executable, str(PROJECT / "triage.py"), "--real", "--request-id", f"paired-{task}-{condition}",
                "--audio", str(wav.resolve()), "--image", str(PROJECT / spec["dashboard"]),
                "--speech-model-dir", str(model_dir.resolve())]
-        result = {"task": task, "condition": condition, "completed": False, "wer": None,
+        result = {"task": task, "condition": condition, "wav": r["wav"], "sha256": r["sha256"],
+                  "completed": False, "wer": None,
                   "metric_correct": False if task == "metric" else None,
                   "appropriate_refusal": False if task == "refusal" else None}
         try:
