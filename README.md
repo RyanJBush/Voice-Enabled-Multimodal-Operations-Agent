@@ -38,7 +38,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python -I -m pytest -q tests
 ```
 
-`requirements-tested.txt` records all versions from the executed environment; it is a version inventory, not a wheel/hash lock or proof of a fresh-machine installation. The current suite has 98 tests. `av==18.1.0` is pinned because 19.0.2 failed the earlier speech smoke test.
+`requirements-tested.txt` records all versions from the executed environment; it is a version inventory, not a wheel/hash lock or proof of a fresh-machine installation. The current suite has 101 tests. `av==18.1.1` is pinned. 19.0.2 failed the earlier speech smoke test. 18.1.0, which produced the recorded results, was later yanked on PyPI for memory corruption when decoding custom channel layouts. On 2026-12-01, 18.1.1 reproduced the four synthetic speech rows (0 word errors, correct metric, appropriate refusals, quiet and 10 dB noise). These rows are synthetic TTS, not human speech. `requirements-tested.txt` still lists the 18.1.0 environment that produced the committed results.
 
 Install/start Ollama and obtain the weights once while online:
 
