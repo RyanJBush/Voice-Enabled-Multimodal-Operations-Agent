@@ -32,3 +32,7 @@ tokenizers==0.23.3
 tqdm==4.70.1
 truststore==0.10.5
 typing_extensions==4.16.0
+# 2026-12-02 note: requirements-dev.txt now pins pytest==9.0.3 (was 8.4.1) for PYSEC-2026-1845
+# (CVE-2025-71176, GHSA-6w46-j5rx-g56g: UNIX /tmp/pytest-of-{user} handling; fixed in 9.0.3).
+# The pytest==8.4.1 line above is the environment that produced the recorded results and is left unchanged.
+# pytest is a test-only dependency; no model or benchmark was rerun for this change.
