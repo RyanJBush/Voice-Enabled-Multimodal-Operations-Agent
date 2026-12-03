@@ -1,0 +1,32 @@
+{
+  "analysis": "POST-HOC normalisation sensitivity (not pre-registered; does not replace the reported results)",
+  "extra_rules": [
+    "clock time H:MM or H.MM followed by am/pm -> 'H MM am|pm' (and H:00 -> H), on both sides",
+    "leading minus sign '-N' -> 'minus N'; the word 'negative' -> 'minus', on both sides"
+  ],
+  "source_results_sha256": "8296529a9c6722994de4f24144c24551f2d1a4663b9b53e2d73597f936afd628",
+  "as_recorded": {
+    "reference_words": 1908,
+    "word_errors": 101,
+    "wer": 0.0529,
+    "exact_match_utterances": 183,
+    "by_intent": {
+      "SetAlarm": 0.084,
+      "SetTimer": 0.0515,
+      "SimpleMath": 0.036,
+      "UnitConversion": 0.0526
+    }
+  },
+  "added_gaussian_10db": {
+    "reference_words": 1908,
+    "word_errors": 305,
+    "wer": 0.1599,
+    "exact_match_utterances": 135,
+    "by_intent": {
+      "SetAlarm": 0.2672,
+      "SetTimer": 0.1478,
+      "SimpleMath": 0.0911,
+      "UnitConversion": 0.1722
+    }
+  }
+}
